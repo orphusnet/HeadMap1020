@@ -1,0 +1,524 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 16px 8px;
+  flex-shrink: 0;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+.header .subtitle {
+  font-size: 12px;
+  color: #8892b0;
+  margin-top: 2px;
+}
+.badge {
+  background: #0f3460;
+  color: #4ecdc4;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Camera viewport */
+.camera-container {
+  flex: 1;
+  margin: 0 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: #16213e;
+  border: 1px solid #0f3460;
+  min-height: 0;
+}
+.camera-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirror is applied dynamically via inline style based on facingMode */
+}
+
+.camera-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.camera-status .spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #0f3460;
+  border-top-color: #4ecdc4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.camera-status p {
+  font-size: 13px;
+  color: #8892b0;
+  text-align: center;
+  line-height: 1.5;
+}
+.camera-status .error {
+  color: #ff6b6b;
+}
+
+.camera-request-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #4ecdc4;
+  background: #4ecdc420;
+  color: #4ecdc4;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.camera-request-btn:hover {
+  background: #4ecdc440;
+}
+.camera-request-btn:active {
+  background: #4ecdc4;
+  color: #1a1a2e;
+}
+
+/* Tracking badge */
+.tracking-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.tracking-badge.active {
+  background: #4ecdc4;
+  color: #1a1a2e;
+}
+.tracking-badge.cached {
+  background: #FFE66D30;
+  color: #FFE66D;
+}
+.tracking-badge.inactive {
+  background: #ff6b6b30;
+  color: #ff6b6b;
+}
+
+/* Camera toggle button */
+.camera-toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.15s;
+}
+.camera-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+.camera-toggle-btn:active {
+  background: rgba(78, 205, 196, 0.3);
+}
+.camera-toggle-btn svg {
+  flex-shrink: 0;
+}
+
+/* Controls panel */
+.controls {
+  padding: 12px 16px 16px;
+  flex-shrink: 0;
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8892b0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.montage-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.montage-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #16213e;
+  color: #8892b0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.montage-btn:hover {
+  border-color: #4ecdc4;
+}
+.montage-btn.active {
+  background: #4ecdc4;
+  border-color: #4ecdc4;
+  color: #1a1a2e;
+}
+
+/* View selector */
+.view-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.view-btn {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #16213e;
+  color: #8892b0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.view-btn:hover {
+  border-color: #4ecdc4;
+}
+.view-btn.active {
+  background: #4ecdc4;
+  border-color: #4ecdc4;
+  color: #1a1a2e;
+}
+
+.measurements {
+  background: #16213e;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #0f3460;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.measurement {
+  text-align: center;
+}
+.measurement .label {
+  font-size: 9px;
+  color: #8892b0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.measurement .value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2px;
+}
+.measurement .value.measuring {
+  color: #4ecdc4;
+}
+.measurement .unit {
+  font-size: 11px;
+  color: #8892b0;
+  font-weight: 400;
+}
+
+/* Calibration row */
+.calibration-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.calibrate-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #16213e;
+  color: #8892b0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.calibrate-btn:hover {
+  border-color: #4ecdc4;
+  color: #4ecdc4;
+}
+.calibrate-btn:active {
+  background: #4ecdc4;
+  color: #1a1a2e;
+}
+.calibration-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4ecdc4;
+  background: #4ecdc415;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Calibration modal overlay */
+.cal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cal-modal {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cal-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+.cal-close {
+  background: none;
+  border: none;
+  color: #8892b0;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.cal-close:hover {
+  color: #fff;
+}
+
+/* Form elements */
+.cal-section {
+  margin-bottom: 16px;
+}
+.cal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8892b0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.cal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.cal-input:focus {
+  border-color: #4ecdc4;
+}
+.cal-input::placeholder {
+  color: #8892b050;
+}
+
+/* Preview image */
+.cal-preview {
+  margin-bottom: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #0f3460;
+}
+.cal-preview img {
+  width: 100%;
+  display: block;
+}
+
+/* Status / spinner */
+.cal-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0;
+}
+.cal-status .spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #0f3460;
+  border-top-color: #4ecdc4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.cal-status p {
+  font-size: 13px;
+  color: #8892b0;
+}
+
+/* Error / warning */
+.cal-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.cal-warning {
+  color: #FFE66D;
+  font-size: 12px;
+  background: #FFE66D10;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.cal-hint {
+  font-size: 13px;
+  color: #8892b0;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+/* Results */
+.cal-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cal-shape {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4ecdc4;
+  text-transform: capitalize;
+}
+.cal-confidence {
+  font-size: 12px;
+  color: #8892b0;
+}
+
+/* Calibration results table */
+.cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.cal-table th {
+  text-align: left;
+  color: #8892b0;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #0f3460;
+}
+.cal-table td {
+  padding: 6px 8px;
+  color: #e0e0e0;
+  border-bottom: 1px solid #0f346030;
+}
+.cal-table .cal-value {
+  color: #4ecdc4;
+  font-weight: 600;
+}
+
+/* Action buttons */
+.cal-actions {
+  display: flex;
+  gap: 8px;
+}
+.cal-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #1a1a2e;
+  color: #8892b0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.cal-btn:hover {
+  border-color: #4ecdc4;
+  color: #e0e0e0;
+}
+.cal-btn.primary {
+  background: #4ecdc4;
+  border-color: #4ecdc4;
+  color: #1a1a2e;
+}
+.cal-btn.primary:hover {
+  background: #45b7af;
+}
+.cal-btn.primary:disabled {
+  background: #4ecdc440;
+  border-color: #4ecdc440;
+  color: #1a1a2e80;
+  cursor: not-allowed;
+}
+.cal-btn.danger {
+  border-color: #ff6b6b40;
+  color: #ff6b6b;
+}
+.cal-btn.danger:hover {
+  border-color: #ff6b6b;
+  background: #ff6b6b20;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>HeadMap AR — 8th Wall</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0f1e;
+      color: #fff;
+    }
+    #xr-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+
+  <!--
+    8th Wall XR Engine (self-hosted).
+    data-preload-chunks="face" tells the engine to load xr-face.js
+    (resolved relative to xr.js location, i.e. /xr/xr-face.js).
+    The resources/ dir with TFLite models must also be next to xr.js.
+  -->
+  <script src="./xr/xr.js" data-preload-chunks="face"></script>
+  <script src="./xr/xrextras.js"></script>
+</head>
+<body>
+  <canvas id="xr-canvas"></canvas>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
